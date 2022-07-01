@@ -1,0 +1,36 @@
+- Download [AssetRipperGUI](https://github.com/AssetRipper/AssetRipper) and create the unity project:
+  - Open AssetRipperGUI
+  - Change the following options:
+    - `Skip StreamingAssets` = `Enabled`
+    - `Script Export Format` = `Dll Export Without Renaming`
+  - `File` -> `Open Folder` -> `TheLastClockwinder`
+  - `Export` -> `Export all Files` to a folder of your choosing (Needs ~16GB of space).
+  - Wait until the AssetRipper console window displays `Export Complete!`.
+
+- Prepare the Unity project:
+  - Delete the following dlls and their meta files from `Clockwork\ExportedProject\Assets\MonoScript`:
+    - **All** Microsoft.*.dll
+    - **All** Unity.RenderPipeline*.dll
+    - Newtonsoft.Json.dll
+    - Unity.Collections.dll
+    - Unity.Collections.LowLevel.ILSupport.dll
+    - Unity.Formats.Fbx.Runtime.dll
+    - Unity.Formats.USD.Runtime.dll
+    - Unity.Jobs.dll
+    - Unity.MemoryProfiler.dll
+    - Unity.PlayableGraphVisualizer.dll
+    - Unity.ProGrids.dll
+    - Unity.Recorder.Base.dll
+    - Unity.Recorder.dll
+    - Unity.Subsystem.Registration.dll
+    - Unity.TextMeshPro.dll
+    - Unity.Timeline.dll
+    - Unity.VisualEffectGraph.Runtime.dll
+  - Add the following line in between the others to the `Clockwork\ExportedProject\Packages\manifest.json` file:
+    - `"com.unity.render-pipelines.universal": "10.6.0",`
+
+- Open the Unity project:
+  - Download and install Unity 2020.3.17f1 from the [Archive](https://unity3d.com/get-unity/download/archive).
+  - Open `Clockwork\ExportedProject` in Unity.
+    - If given the option to do an API update, choose `No Thanks`.
+    - Unity might crash while importing the assets; Just try opening the project again.
